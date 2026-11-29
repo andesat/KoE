@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>KoE - プレイの仕方（説明書）</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 105px;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif;
+            background-color: #12131a;
+            color: #e8eaed;
+            line-height: 1.75;
+            font-size: 15px;
+            padding-bottom: calc(40px + env(safe-area-inset-bottom));
+            overflow-x: hidden;
+        }
+
+        /* 上部固定ナビゲーション */
+        .top-nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(18, 19, 26, 0.94);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-bottom: 1px solid rgba(255, 215, 0, 0.25);
+            padding-top: max(10px, env(safe-area-inset-top));
+        }
+        .nav-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 4px 16px 10px;
+            max-width: 720px;
+            margin: 0 auto;
+        }
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: rgba(255, 215, 0, 0.15);
+            color: #ffd700;
+            border: 1px solid rgba(255, 215, 0, 0.45);
+            border-radius: 8px;
+            padding: 6px 12px;
+            font-size: 13px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        .back-btn:active {
+            transform: scale(0.95);
+            background: rgba(255, 215, 0, 0.28);
+        }
+        .nav-title {
+            font-size: 15px;
+            font-weight: bold;
+            color: #ffd700;
+            letter-spacing: 1px;
+        }
+
+        /* 横スクロール目次チップ */
+        .toc-scroll {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding: 0 16px 10px;
+            max-width: 720px;
+            margin: 0 auto;
+            scrollbar-width: none;
+        }
+        .toc-scroll::-webkit-scrollbar {
+            display: none;
+        }
+        .toc-chip {
+            flex-shrink: 0;
+            background: #1e202c;
+            color: #cfd8dc;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 16px;
+            padding: 5px 12px;
+            font-size: 12px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        .toc-chip:active {
+            background: #2c3042;
+            color: #ffd700;
+            border-color: #ffd700;
+        }
+
+        /* メインコンテンツ */
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 18px 16px;
+        }
+
+        .hero-header {
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid rgba(255, 215, 0, 0.35);
+        }
+        .hero-sub {
+            font-size: 12px;
+            color: #ffd700;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+        h1 {
+            font-size: 24px;
+            color: #ffffff;
+            line-height: 1.35;
+            margin-bottom: 8px;
+        }
+        .lead {
+            font-size: 14px;
+            color: #b0bec5;
+        }
+
+        /* 章見出し */
+        h2 {
+            font-size: 18px;
+            color: #ffd700;
+            border-left: 4px solid #ffd700;
+            padding-left: 10px;
+            margin: 28px 0 14px;
+            line-height: 1.4;
+        }
+
+        /* 項目ブロックと区切り線 */
+        .item-block {
+            padding: 6px 0;
+        }
+        .item-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: #81c784;
+            margin-bottom: 6px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+        }
+        .item-title.red { color: #ef5350; }
+        .item-title.blue { color: #64b5f6; }
+        .item-title.gold { color: #ffd54f; }
+
+        .tag {
+            font-size: 11px;
+            font-weight: bold;
+            padding: 2px 7px;
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #eceff1;
+        }
+        .tag.act1 { background: rgba(76, 175, 80, 0.22); color: #a5d6a7; }
+        .tag.act2 { background: rgba(239, 83, 80, 0.22); color: #ef9a9a; }
+
+        .stat-line {
+            font-size: 13.5px;
+            font-weight: bold;
+            color: #90caf9;
+            background: rgba(255, 255, 255, 0.04);
+            padding: 7px 10px;
+            border-radius: 6px;
+            margin-bottom: 8px;
+        }
+
+        p {
+            margin-bottom: 8px;
+            color: #e0e0e0;
+        }
+
+        ul {
+            padding-left: 1.2em;
+            margin-bottom: 8px;
+        }
+        li {
+            margin-bottom: 6px;
+            color: #e0e0e0;
+        }
+        li strong {
+            color: #ffffff;
+        }
+
+        .note {
+            font-size: 13.5px;
+            color: #ffe082;
+            background: rgba(255, 193, 7, 0.1);
+            border-left: 3px solid #ffc107;
+            padding: 8px 10px;
+            border-radius: 0 6px 6px 0;
+            margin: 8px 0;
+        }
+
+        /* 項目同士の区切り水平線 */
+        hr.item-divider {
+            border: none;
+            border-top: 1px solid rgba(255, 255, 255, 0.14);
+            margin: 16px 0;
+        }
+
+        /* 章同士の太い区切り線 */
+        hr.section-divider {
+            border: none;
+            border-top: 2px solid rgba(255, 215, 0, 0.22);
+            margin: 26px 0 10px;
+        }
+
+        .bottom-back {
+            margin-top: 32px;
+            text-align: center;
+        }
+        .bottom-back a {
+            display: inline-block;
+            width: 100%;
+            max-width: 320px;
+            background: linear-gradient(135deg, #00897b, #00695c);
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+            padding: 14px 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+        }
+        .bottom-back a:active {
+            transform: scale(0.97);
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="top-nav">
+        <div class="nav-bar">
+            <a href="index.html" class="back-btn">← 戻る</a>
+            <div class="nav-title">KoE 説明書</div>
+            <div style="width: 58px;"></div>
+        </div>
+        <div class="toc-scroll">
+            <a href="#sec-controls" class="toc-chip">1. 操作方法</a>
+            <a href="#sec-goals" class="toc-chip">2. 目的と勝敗</a>
+            <a href="#sec-units" class="toc-chip">3. ユニット一覧</a>
+            <a href="#sec-buildings" class="toc-chip">4. 建物一覧</a>
+            <a href="#sec-files" class="toc-chip">5. プログラム構成</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="hero-header">
+            <div class="hero-sub">Kanji of Empires RTSG</div>
+            <h1>プレイの仕方・公式ガイド</h1>
+            <p class="lead">ブラウザで遊べるリアルタイムストラテジー（RTS）ゲームです。町の人（工作兵）、各種兵士、そして強力な「英雄」を指先ひとつで指揮し、資源（木材）を集めて建物を築き、拠点の防衛や敵要塞の完全殲滅を目指します。</p>
+        </div>
+
+        <!-- 1. 操作方法 -->
+        <section id="sec-controls">
+            <h2>1. iPhoneでの基本操作（タッチ操作と番号ボタン）</h2>
+            <p>iPhone版では、マウスやキーボードを使わず、画面タッチと画面上の番号ボタンだけで直感的に操作できます。</p>
+
+            <div class="item-block">
+                <div class="item-title blue">■ ユニットの選択（単体・同種・範囲）</div>
+                <ul>
+                    <li><strong>単体選択：</strong>味方ユニットを1回タップします。</li>
+                    <li><strong>同種一括選択：</strong>味方ユニットを素早くダブルタップすると、画面内にいる同じ兵種をまとめて選択できます。</li>
+                    <li><strong>範囲選択：</strong>指で画面をなぞる（ドラッグする）と、囲った枠内の味方ユニットを複数まとめて選択できます。</li>
+                </ul>
+            </div>
+
+            <hr class="item-divider">
+
+            <div class="item-block">
+                <div class="item-title blue">■ 移動・伐採・建設・攻撃の指示</div>
+                <p>味方ユニットを選択した状態で、目的地をタップすると状況に応じて自動で行動します。</p>
+                <ul>
+                    <li><strong>何もない地面を長押し：</strong>兵種ごとの陣形（隊列）を組んで指定地点へ移動します。</li>
+                    <li><strong>木（森）を長押し：</strong>町の人／工作兵が木材の伐採を行います。</li>
+                    <li><strong>建設中・損傷した建物を長押し：</strong>町の人／工作兵が建設・修理を行います。</li>
+                    <li><strong>敵ユニット・敵建物を長押し：</strong>対象へ移動して攻撃します。</li>
+                    <li><strong>建設位置の決定：</strong>建物の建設モード中は、建設予定地をタップして確定します（キャンセルボタンまたは再タップで解除）。</li>
+                </ul>
+            </div>
+
+            <hr class="item-divider">
+
+            <div class="item-block">
+                <div class="item-title blue">■ 視点・マップの移動（スクロール）</div>
+                <ul>
+                    <li><strong>2本指ドラッグ：</strong>画面に2本の指を置いてスライドすると、広大なマップを自由にスクロールできます。</li>
+                    <li><strong>ミニマップ操作：</strong>画面上のミニマップをタップ、または指でなぞると、見たい場所へ一瞬で視点を移動できます。</li>
+                </ul>
+            </div>
+
+            <hr class="item-divider">
+
+            <div class="item-block">
+                <div class="item-title blue">■ 数字ボタン「1」「2」「3」「4」「5」の使い方</div>
+                <p>よく使う部隊を最大5グループまで登録して、ワンタップで呼び出せます。</p>
+                <ul>
+                    <li><strong>部隊の登録：</strong>ユニットを選択した状態で「登録（グループ設定）」モードにしてから <strong>1〜5</strong> を長押しすると、その番号に部隊が登録されます。</li>
+                    <li><strong>部隊の呼び出し：</strong>登録済みの <strong>1〜5</strong> ボタンをタップすると、その部隊全員を一括選択できます。同じ番号を続けてタップすると、その部隊の位置へカメラが移動します。</li>
+                </ul>
+            </div>
+
+            <hr class="item-divider">
+
+            <div class="item-block">
+                <div class="item-title blue">■ 解除・強制移動・上部メニュー</div>
+                <ul>
+                    <li><strong>選択解除（0 / 解除）：</strong>選択中のユニットの選択をすべて解除（第二幕ではグループ登録を解除）します。</li>
+                    <li><strong>隊列移動ボタン（第二幕）：</strong>採集中や戦闘中でも、移動を優先させたい時に強制的に陣形移動を指示できます。</li>
+                    <li><strong>上部メニュー機能：</strong>敵の襲来間隔や制限時間のカスタマイズ、一時停止・再開、セーブ／ロード（第一幕・20スロット）、マップ読込、BGMのON/OFF・音量調整が可能です。</li>
+                </ul>
+            </div>
+        </section>
+
+        <hr class="section-divider">
+
+        <!-- 2. ゲームの目的と勝敗 -->
+        <section id="sec-goals">
+            <h2>2. ゲームの目的と勝敗</h2>
+
+            <div class="item-block">
+                <div class="item-title">■ 第一幕：神殿防衛戦（KoEi1.html）</div>
+                <ul>
+                    <li><strong>勝利条件：</strong>「神殿」を3つ建設し、3つ揃った状態を5分間（300秒）守り抜くと勝利となります。<br>※途中で神殿が破壊されて3つ未満になると、防衛カウントダウンはリセットされます。</li>
+                    <li><strong>敗北条件：</strong>味方ユニット（町の人・兵士）を全員失い、かつ資源の木材が40以下になった場合。または、「町の中心」を失い、かつ味方ユニットを全て失った場合。</li>
+                </ul>
+            </div>
+
+            <hr class="item-divider">
+
+            <div class="item-block">
+                <div class="item-title red">■ 第二幕：敵拠点侵略戦（KoEi2.html）</div>
+                <ul>
+                    <li><strong>勝利条件：</strong>制限時間内に、敵の「防衛塔（全て）」「神殿（3棟）」「町の中心（1棟）」および「マップ上の全ての敵軍ユニット」を完全に殲滅すると勝利となります。</li>
+                    <li><strong>敗北条件：</strong>制限時間内に上記の勝利条件を満たせなかった場合。または、自軍の兵士（大盾を除く）が0名になり、かつ完成済みの自軍神殿も全て失った場合。</li>
+                </ul>
+            </div>
+        </section>
+
+        <hr class="section-divider">
+
+        <!-- 3. ユニット詳細データ一覧 -->
+        <section id="sec-units">
+            <h2>3. ユニット（キャラクター）詳細データ</h2>
+            <div class="note">
+                <strong>コスト支払いの違い：</strong><br>
+                ・第一幕：町の中心や伐採所に納品して貯めた「木材」を消費して新規ユニットを生産します。<br>
+                ・第二幕：共通の木材ストックはなく、選択した「工作兵」が自ら木を伐採して必要分の木材を集めることで、その場で別兵種へ転職（または大盾・神殿を建造）します。
+            </div>
+
+            <div class="item-block">
+                <div class="item-title">■ 町の人（民） <span class="tag act1">第一幕のみ</span></div>
+                <div class="stat-line">コスト：木材 50 ／ HP：40 ／ 攻撃：3（対獣 +15 ＝ 計18） ／ 射程：35（対獣投石 100） ／ 速度：1.8</div>
+                <p>木材の伐採、建物の建設・補修を行う唯一のユニットです。野生の獣に対しては石を投げて遠隔攻撃します。木材を10所持すると近くの「町の中心」や「伐採所」へ自動納品し、複数人で同時に作業すると建設・補修速度が上昇します。</p>
+            </div>
+
+            <hr class="item-divider">
+
+            <div class="item-block">
+                <div class="item-title red">■ 工作兵（工） <span class="tag act2">第二幕のみ</span></div>
+                <div class="stat-line">コスト：初期配置・神殿から自動補充 ／ HP：40 ／ 攻撃：3 ／ 射程：35 ／ 速度：2.1</div>
+                <p>第二幕の基本ユニットです。上部ボタンで転職先や建造物を指定すると、近くの木を伐採して必要量の木材を収集し、完了と同時に指定の兵種へ変化（または大盾・神殿を完成）させます。英雄（1000）・大盾（800）・神殿（2000）は複数人で共同伐採できます。</p>
+            </div>
+
+            <hr class="item-divider">
+
+            <div class="item-block">
+                <div class="item-title">■ 槍兵（槍）</div>
+                <div class="stat-line">コスト：木材 80 ／ HP：50 ／ 攻撃：8（対騎兵 +15 ＝ 計23） ／ 射程：35 ／ 索敵：520 ／ 速度：1.4</div>
+                <p>機動力は低めですが、騎兵に対して非常に強力な特効ダメージを発揮します。弓兵の射程より広い索敵範囲を持ち、近づく敵を自発的に迎撃します。</p>
+            </div>
+
+            <hr class="item-divider">
+
+            <div class="item-block">
+                <div class="item-title">■ 弓兵（弓）</div>
+                <div class="stat-line">コスト：木材 100 ／ HP：35 ／ 攻撃：6（遠隔矢） ／ 射程：480 ／ 速度：1.6</div>
+                <p>遠距離から矢を放ち、安全な位置から敵を削る主力アタッカーです。移動中の騎兵（および第一幕の英雄）に対しては偏差射撃を行わないため、命中率が下がります。</p>
+            </div>
+
+            <hr class="item-divider">
+
+            <div class="item-block">
+                <div class="item-title">■ 騎兵（馬）</div>
+                <div class="stat-line">コスト：木材 120 ／ HP：80 ／ 攻撃：10（対弓兵 +8 ＝ 計18） ／ 射程：40 ／ 索敵：520 ／ 速度：3.0</div>
+                <p>高いHPと圧倒的な機動力を持ち、敵の弓兵に対して特効ダメージを与えます。</p>
+            </div>
+
+            <hr class="item-divider">
+
+            <div class="item-block">
+                <div class="item-title gold">■ 英雄（英）</div>
+                <div class="stat-line">コスト：木材 1,000（第一幕・第二幕ともに同時に1人のみ出撃可能） ／ HP：500（自動回復：毎秒+2） ／ 攻撃：24（回転斬り・対獣 +26／第二幕は対騎兵も +26 ＝ 計50） ／ 攻撃半径：105 ／ 速度：3.0</div>
+                <p>周囲の敵をまとめて薙ぎ払う「回転斬り」を放つ最強のユニットです。第一幕では町の中心から生産、第二幕では工作兵が累計1,000の木材を伐採することで英雄に転職します（複数人で共同伐採可能）。</p>
+                <p>フィールド内の敵を自動で察知して突撃し、同じグループに編成された味方ユニットも追従します。自軍の「神殿」や「町の中心」の近くに待機させると無謀な突撃を控え、周辺（視界520）を警戒・防衛します。</p>
+            </div>
+
+            <hr class="item-divider">
+
+            <div class="item-block">
+                <div class="item-title red">■ 大盾（投） <span class="tag act2">第二幕のみ・最大5台</span></div>
+                <div class="stat-line">コスト：木材 800（共同建造） ／ HP：240 ／ 攻撃：0（攻撃なし） ／ 速度：0.9（横展開時3倍速）</div>
+                <p>矢のダメージを約1/10に軽減する大型の攻城用移動防壁です。敵の防衛塔や町の中心は優先的に大盾を狙うため、前線に立たせて後続の兵士を守る盾役として活躍します。近接攻撃（槍兵・騎兵）を受けると3倍のダメージを受けるため、近接兵の護衛が不可欠です。</p>
+            </div>
+
+            <hr class="item-divider">
+
+            <div class="item-block">
+                <div class="item-title">■ 敵軍ユニット・野生の獣</div>
+                <ul>
+                    <li><strong>敵軍（第一幕）：</strong>設定時間ごとに槍・弓・馬からなる12名編成の部隊がマップ外周（または指定地点）から出現し、建物を破壊しに押し寄せます。</li>
+                    <li><strong>敵軍（第二幕）：</strong>敵の神殿3棟が一定間隔で兵を内部に駐留（上限18名）させ、攻撃を受けると一斉に出撃して迎撃します。敵の防衛塔を破壊すると中から6名の駐留兵が出現します（敵に英雄・大盾はいません）。</li>
+                    <li><strong>野生の獣（第一幕のみ）：</strong>HP 360 ／ 攻撃 35 ／ 速度 1.6。マップ上に点在する中立の猛獣で、近づくと襲ってきます。町の人の投石や英雄の回転斬りが特効です。</li>
+                </ul>
+            </div>
+        </section>
+
+        <hr class="section-divider">
+
+        <!-- 4. 建物詳細データ一覧 -->
+        <section id="sec-buildings">
+            <h2>4. 建物詳細データ一覧</h2>
+
+            <div class="item-block">
+                <div class="item-title">■ 町の中心 <span class="tag act1">第一幕：自軍</span> <span class="tag act2">第二幕：敵軍本陣</span></div>
+                <div class="stat-line">HP：1,500 ／ 攻撃：6（5連射の遠隔矢） ／ 射程：720</div>
+                <p>第一幕では全ユニットの生産拠点かつ木材の納品先です。敵や獣が720以内に近づくと自動で5本の矢を連射して迎撃します。第二幕では敵陣の最奥に鎮座する本陣として登場します。</p>
+            </div>
+
+            <hr class="item-divider">
+
+            <div class="item-block">
+                <div class="item-title">■ 伐採所 <span class="tag act1">第一幕のみ</span></div>
+                <div class="stat-line">コスト：木材 150 ／ HP：600 ／ 建設時間：標準 90秒</div>
+                <p>森林の近くに建てることで、町の人の木材運搬距離を短縮できる納品施設です。</p>
+            </div>
+
+            <hr class="item-divider">
+
+            <div class="item-block">
+                <div class="item-title">■ 神殿</div>
+                <div class="stat-line">コスト：木材 2,000 ／ HP：2,500 ／ 建設時間：第一幕 標準 540秒（複数人で短縮）</div>
+                <p>第一幕では3つ揃えて5分間守り抜くことで勝利となる重要施設で、完成後は周囲（距離180以内）の味方ユニットのHPを毎秒+3回復させます。第二幕では最大3棟まで建設でき、完成すると自軍人口上限まで一定間隔ごとに工作兵が1名ずつ自動で復活・補充されます。</p>
+            </div>
+
+            <hr class="item-divider">
+
+            <div class="item-block">
+                <div class="item-title red">■ 防衛塔 <span class="tag act2">第二幕の敵軍施設</span></div>
+                <div class="stat-line">HP：500（前衛塔は 600） ／ 攻撃：6（5連射の遠隔矢） ／ 射程：480</div>
+                <p>敵陣周辺に配置された防衛施設です（初期設定5塔・2〜10塔で変更可能）。接近する自軍ユニットへ矢を連射し、破壊されると内部から敵兵6名が出現します。</p>
+            </div>
+        </section>
+
+        <hr class="section-divider">
+
+        <!-- 5. プログラムの構成 -->
+        <section id="sec-files">
+            <h2>5. プログラムの構成</h2>
+            <div class="item-block">
+                <ul>
+                    <li><strong>index.html：</strong>タイトル・ゲームモード選択ランチャー</li>
+                    <li><strong>KoEi1.html / KoE1.html：</strong>第一幕「神殿防衛戦」本編</li>
+                    <li><strong>KoEi2.html / KoE2.html：</strong>第二幕「敵拠点侵略戦」本編</li>
+                    <li><strong>MapEditor1.html：</strong>神殿防衛戦用カスタムマップエディタ（3000×3000）</li>
+                    <li><strong>MapEditor2.html：</strong>敵拠点侵略戦用カスタムマップエディタ（3000×3000）</li>
+                    <li><strong>bgm.mp3：</strong>デフォルトのゲームBGM音声ファイル</li>
+                    <li><strong>manual.html：</strong>本説明書（iPhone・スマホ対応Webページ）</li>
+                </ul>
+            </div>
+        </section>
+
+        <div class="bottom-back">
+            <a href="index.html">← タイトル・モード選択へ戻る</a>
+        </div>
+    </main>
+
+</body>
+</html>

@@ -43,6 +43,32 @@
             padding-right: env(safe-area-inset-right);
         }
 
+        /* 右上 BGMトグルボタン */
+        #bgmToggleBtn {
+            position: fixed;
+            top: max(12px, env(safe-area-inset-top));
+            right: max(12px, env(safe-area-inset-right));
+            z-index: 30;
+            background: rgba(30, 30, 45, 0.85);
+            color: #ffd700;
+            border: 1px solid rgba(255, 215, 0, 0.4);
+            border-radius: 20px;
+            padding: 7px 14px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            transition: transform 0.1s, opacity 0.2s;
+        }
+        #bgmToggleBtn:active {
+            transform: scale(0.94);
+        }
+        #bgmToggleBtn.muted {
+            color: #9e9e9e;
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
         /* タイトル画面 */
         #titleScreen {
             position: absolute;
@@ -53,7 +79,7 @@
             align-items: center;
             z-index: 10;
             padding: 20px;
-            transition: opacity 0.8s ease;
+            transition: opacity 0.7s ease;
             background: rgba(11, 11, 15, 0.94);
         }
         h1 {
@@ -61,7 +87,7 @@
             letter-spacing: clamp(4px, 2vw, 8px);
             color: #ffd700;
             text-shadow: 0 4px 25px rgba(255, 215, 0, 0.5);
-            margin-bottom: 12px;
+            margin-bottom: 10px;
             text-align: center;
             padding-left: clamp(4px, 2vw, 8px);
         }
@@ -82,19 +108,15 @@
             border-radius: 12px;
             cursor: pointer;
             box-shadow: 0 6px 20px rgba(211, 47, 47, 0.5);
-            transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
+            transition: transform 0.12s ease, background 0.2s ease;
             letter-spacing: 2px;
         }
-        .start-btn:hover {
-            transform: scale(1.04);
-            background: linear-gradient(135deg, #f44336, #d32f2f);
-            box-shadow: 0 8px 30px rgba(244, 67, 54, 0.8);
-        }
         .start-btn:active {
-            transform: scale(0.96);
+            transform: scale(0.95);
+            background: linear-gradient(135deg, #f44336, #d32f2f);
         }
 
-        /* 選択画面 */
+        /* メニュー選択画面 */
         #menuScreen {
             position: absolute;
             top: 0; left: 0; width: 100%; height: 100%;
@@ -105,10 +127,10 @@
             z-index: 5;
             opacity: 0;
             pointer-events: none;
-            transition: opacity 0.8s ease;
+            transition: opacity 0.7s ease;
             overflow-y: auto;
             -webkit-overflow-scrolling: touch;
-            padding: max(16px, env(safe-area-inset-top))
+            padding: calc(max(16px, env(safe-area-inset-top)) + 34px)
                      max(16px, env(safe-area-inset-right))
                      max(16px, env(safe-area-inset-bottom))
                      max(16px, env(safe-area-inset-left));
@@ -118,9 +140,9 @@
             pointer-events: auto;
         }
         .menu-title {
-            font-size: clamp(22px, 5.5vw, 36px);
+            font-size: clamp(22px, 5.5vw, 34px);
             color: #ffd700;
-            margin-bottom: clamp(14px, 3vh, 28px);
+            margin-bottom: clamp(14px, 3vh, 26px);
             letter-spacing: 2px;
             text-shadow: 0 2px 10px rgba(0,0,0,0.8);
             text-align: center;
@@ -132,14 +154,15 @@
             gap: 12px;
             width: 100%;
             max-width: 720px;
-            margin-bottom: 18px;
+            margin-bottom: 16px;
         }
         @media (min-width: 560px) {
             .menu-grid {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: 18px;
+                gap: 16px;
             }
         }
+
         .menu-card {
             background: rgba(30, 30, 45, 0.88);
             border: 1px solid rgba(255, 255, 255, 0.16);
@@ -147,7 +170,7 @@
             padding: clamp(14px, 2.8vh, 22px) 18px;
             text-align: center;
             cursor: pointer;
-            transition: all 0.2s;
+            transition: transform 0.12s, border-color 0.2s, background 0.2s;
             box-shadow: 0 4px 15px rgba(0,0,0,0.45);
             text-decoration: none;
             color: inherit;
@@ -156,14 +179,9 @@
             justify-content: center;
             gap: 6px;
         }
-        .menu-card:hover {
-            background: rgba(45, 45, 65, 0.95);
-            border-color: #ffd700;
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(255, 215, 0, 0.25);
-        }
         .menu-card:active {
             transform: scale(0.97);
+            background: rgba(48, 48, 70, 0.95);
             border-color: #ffd700;
         }
         .card-title {
@@ -176,37 +194,60 @@
             color: #b0bec5;
             line-height: 1.45;
         }
+
         .sub-links {
             display: flex;
             justify-content: center;
-            gap: 15px;
-            margin-top: 6px;
+            gap: 12px;
             width: 100%;
             max-width: 720px;
             flex-shrink: 0;
         }
         .sub-btn {
-            background: rgba(63, 81, 181, 0.85);
+            background: rgba(0, 150, 136, 0.92);
             color: white;
             border: 1px solid rgba(255,255,255,0.22);
-            padding: 12px 26px;
-            font-size: 14px;
+            padding: 13px 28px;
+            font-size: 15px;
             font-weight: bold;
-            border-radius: 8px;
+            border-radius: 10px;
             cursor: pointer;
             text-decoration: none;
-            transition: all 0.2s;
+            transition: transform 0.12s, background 0.2s;
             text-align: center;
         }
-        .sub-btn.readme {
-            background: rgba(0, 150, 136, 0.9);
-        }
-        .sub-btn.readme:hover {
-            background: rgba(0, 137, 123, 1);
-            transform: translateY(-1px);
-        }
-        .sub-btn.readme:active {
+        .sub-btn:active {
             transform: scale(0.96);
+            background: rgba(0, 137, 123, 1);
+        }
+
+        @media (orientation: landscape) and (max-height: 430px) {
+            #menuScreen {
+                justify-content: flex-start;
+                padding-top: calc(max(8px, env(safe-area-inset-top)) + 28px);
+            }
+            .menu-title {
+                font-size: 20px;
+                margin-bottom: 10px;
+            }
+            .menu-grid {
+                gap: 10px;
+                margin-bottom: 10px;
+            }
+            .menu-card {
+                padding: 10px 14px;
+                gap: 4px;
+            }
+            .card-title {
+                font-size: 16px;
+            }
+            .card-desc {
+                font-size: 11px;
+            }
+            .sub-btn {
+                padding: 8px 18px;
+                font-size: 13px;
+            }
         }
     </style>
 </head>
@@ -215,6 +256,8 @@
     <audio id="launcherBgm" src="bgm.mp3" loop preload="auto"></audio>
 
     <div id="launcherWrapper">
+        <button id="bgmToggleBtn" onclick="toggleLauncherBGM()">BGM: ON</button>
+
         <!-- タイトル画面 -->
         <div id="titleScreen">
             <h1>KoE</h1>
@@ -226,11 +269,11 @@
         <div id="menuScreen">
             <div class="menu-title">シナリオ・モード選択</div>
             <div class="menu-grid">
-                <a href="KoE1.html" class="menu-card">
+                <a href="KoEi1.html" class="menu-card">
                     <div class="card-title">第一幕：神殿防衛戦</div>
                     <div class="card-desc">経済を回し、神殿を3つ建てて5分間守り抜く防衛シナリオ。</div>
                 </a>
-                <a href="KoE2.html" class="menu-card">
+                <a href="KoEi2.html" class="menu-card">
                     <div class="card-title" style="color:#ef5350;">第二幕：敵拠点侵略戦</div>
                     <div class="card-desc">自動内政と敵陣攻略！敵の町の中心を攻め落とす侵略シナリオ。</div>
                 </a>
@@ -244,24 +287,42 @@
                 </a>
             </div>
             <div class="sub-links">
-                <a href="KoE.pdf" download="KoE.pdf" class="sub-btn readme">説明書をダウンロード (KoE.pdf)</a>
+                <a href="manual.html" class="sub-btn">プレイの仕方 (説明書)</a>
             </div>
         </div>
     </div>
 
     <script>
+        const launcherBgm = document.getElementById('launcherBgm');
+        let isBgmMuted = false;
+
         document.addEventListener('gesturestart', e => e.preventDefault(), { passive: false });
 
+        function toggleLauncherBGM() {
+            isBgmMuted = !isBgmMuted;
+            const btn = document.getElementById('bgmToggleBtn');
+            if (isBgmMuted) {
+                btn.innerText = 'BGM: OFF';
+                btn.classList.add('muted');
+                launcherBgm.pause();
+            } else {
+                btn.innerText = 'BGM: ON';
+                btn.classList.remove('muted');
+                launcherBgm.play().catch(() => {});
+            }
+        }
+
         function startGame() {
-            const audio = document.getElementById('launcherBgm');
-            audio.play().catch(() => {});
-            
-            document.getElementById('titleScreen').style.opacity = '0';
-            document.getElementById('titleScreen').style.pointerEvents = 'none';
+            if (!isBgmMuted) {
+                launcherBgm.play().catch(() => {});
+            }
+            const titleScreen = document.getElementById('titleScreen');
+            titleScreen.style.opacity = '0';
+            titleScreen.style.pointerEvents = 'none';
             setTimeout(() => {
-                document.getElementById('titleScreen').style.display = 'none';
+                titleScreen.style.display = 'none';
                 document.getElementById('menuScreen').classList.add('active');
-            }, 800);
+            }, 700);
         }
     </script>
 </body>
